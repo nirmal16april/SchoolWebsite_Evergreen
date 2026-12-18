@@ -42,11 +42,14 @@ const Video = () => {
         <div className="row align-items-center">
           <div className="col-xl-7 col-lg-7 col-md-9 col-sm-9">
             <div className="it-video-content">
-              <span>Quick Contact</span>
               <h3 className="it-video-title">
-                Always ahead for your solutions <br />
-                Office: <a href="tel:+915946232762">05946-232762</a>
+                <span style={{ whiteSpace: 'nowrap' }}>Always ahead for your solutions</span>
               </h3>
+              <p className="text-white mb-30">
+                Feel free to contact us at:{' '}
+                <a className="text-white" href="tel:+915946232762">05946-232762</a>,{' '}
+                <a className="text-white" href="tel:+919997182574">+91-9997182574</a>
+              </p>
               <div className="it-video-button">
                 <Link className="ed-btn-square orange" to="/contact">
                   <span>

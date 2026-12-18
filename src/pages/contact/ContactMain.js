@@ -1,9 +1,10 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import Breadcrumb from '../../components/Breadcrumb';
 import SocialIcons from '../../components/SocialLinks/SocialIcons';
 import emailjs from '@emailjs/browser';
 
 import shapeImg from '../../assets/img/contact/shape-2-1.png';
+import '../student/StudentRegistration.css';
 
 const MAP_EMBED_SRC =
   'https://www.google.com/maps?cid=18409507374368258856&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYASAA&hl=en&gl=IN&source=embed&output=embed';
@@ -11,24 +12,62 @@ const MAP_EMBED_SRC =
 const MAP_LINK =
   'https://www.google.com/maps?cid=18409507374368258856&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYASAA&hl=en&gl=IN&source=embed';
 
+const SUBJECTS = ['Admission', 'Fee', 'Transport', 'Academics', 'Other'];
+const EMAILJS_SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+const EMAILJS_CONTACT_TEMPLATE_ID =
+  process.env.REACT_APP_EMAILJS_CONTACT_TEMPLATE_ID ||
+  process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
+const EMAILJS_PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
+
+const initialValues = { name: '', email: '', phone: '', subject: '', message: '' };
+
+const validate = (v) => {
+  const errors = {};
+  if (!v.name.trim()) errors.name = 'Please enter your name.';
+  if (!/^\S+@\S+\.\S+$/.test(v.email)) errors.email = 'Please enter a valid email address.';
+  if (!/^[6-9]\d{9}$/.test(v.phone.replace(/\D/g, '').slice(-10)))
+    errors.phone = 'Please enter a valid 10-digit mobile number.';
+  if (!v.subject) errors.subject = 'Please select a subject.';
+  if (!v.message.trim()) errors.message = 'Please write your query.';
+  return errors;
+};
+
 const ContactMain = () => {
   const formRef = useRef();
+  const [values, setValues] = useState(initialValues);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState('idle');
+
+  const onChange = (e) => {
+    const { name, value } = e.target;
+    setValues((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }));
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const found = validate(values);
+    setErrors(found);
+    if (Object.keys(found).length) return;
+    if (!EMAILJS_SERVICE_ID || !EMAILJS_CONTACT_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+      setStatus('error');
+      return;
+    }
+    setStatus('sending');
     emailjs
-      .sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', formRef.current, {
-        publicKey: 'YOUR_PUBLIC_KEY',
+      .sendForm(EMAILJS_SERVICE_ID, EMAILJS_CONTACT_TEMPLATE_ID, formRef.current, {
+        publicKey: EMAILJS_PUBLIC_KEY,
       })
       .then(
         () => {
-          console.log('SUCCESS!');
+          setStatus('success');
+          setValues(initialValues);
         },
-        (error) => {
-          console.log('FAILED...', error.text);
-        }
+        () => setStatus('error')
       );
   };
+
+  const cls = (name) => (errors[name] ? 'is-invalid' : '');
 
   return (
     <main>
@@ -59,59 +98,76 @@ const ContactMain = () => {
 
             <div className="row justify-content-center mb-45">
               <div className="col-xl-10 col-lg-11">
-                <div className="it-contact__form-box evergreen-contact__form-card">
-                  <div className="evergreen-contact__form-head text-center mb-25">
-                    <h5 className="evergreen-contact__form-head-title mb-5">
-                      Send us a message
-                    </h5>
-                    <p className="evergreen-contact__form-head-text mb-0">
-                      Share your query and we will get back to you as soon as
-                      possible.
+                <div className="eg-reg-card">
+                  <div className="eg-reg-head">
+                    <span className="eg-reg-badge">We're here to help</span>
+                    <h2 className="eg-reg-title">Send us a message</h2>
+                    <p>
+                      Share your query and our school office will get back to you
+                      soon. Fields marked <span className="eg-reg-req">*</span>{' '}
+                      are required.
                     </p>
                   </div>
-                  <form ref={formRef} onSubmit={handleSubmit}>
-                    <div className="row">
-                      <div className="col-md-6 mb-25">
-                        <div className="it-contact-input-box">
-                          <label>Name*</label>
-                          <input type="text" placeholder="Student / Parent Name" />
-                        </div>
-                      </div>
-                      <div className="col-md-6 mb-25">
-                        <div className="it-contact-input-box">
-                          <label>Email Address*</label>
-                          <input type="email" placeholder="example@email.com" />
-                        </div>
-                      </div>
-                      <div className="col-md-6 mb-25">
-                        <div className="it-contact-input-box">
-                          <label>Phone*</label>
-                          <input type="text" placeholder="Mobile Number" />
-                        </div>
-                      </div>
-                      <div className="col-md-6 mb-25">
-                        <div className="it-contact-input-box">
-                          <label>Subject*</label>
-                          <input
-                            type="text"
-                            placeholder="Admission / Transport / Fee / Other"
-                          />
-                        </div>
-                      </div>
-                      <div className="col-12 mb-25">
-                        <div className="it-contact-textarea-box">
-                          <label>Message</label>
-                          <textarea placeholder="Write your query here" />
-                        </div>
-                      </div>
+
+                  {status === 'success' ? (
+                    <div className="eg-reg-success" role="status">
+                      <i className="fa-solid fa-circle-check"></i>
+                      <h4>Thank you! Your message has been sent.</h4>
+                      <p>We will get back to you as soon as possible.</p>
+                      <button type="button" className="ed-btn-square orange" onClick={() => setStatus('idle')}>
+                        Send another message
+                      </button>
                     </div>
-                    <button
-                      type="submit"
-                      className="ed-btn-square radius purple-4 evergreen-contact__submit"
-                    >
-                      <span>Send Message</span>
-                    </button>
-                  </form>
+                  ) : (
+                    <form ref={formRef} onSubmit={handleSubmit} noValidate>
+                      <div className="eg-reg-grid">
+                        <div className="eg-reg-field">
+                          <label htmlFor="c-name">Name<span className="eg-reg-req"> *</span></label>
+                          <input id="c-name" name="name" type="text" placeholder="Student / Parent name" value={values.name} onChange={onChange} className={cls('name')} />
+                          {errors.name && <small className="eg-reg-error">{errors.name}</small>}
+                        </div>
+                        <div className="eg-reg-field">
+                          <label htmlFor="c-email">Email Address<span className="eg-reg-req"> *</span></label>
+                          <input id="c-email" name="email" type="email" placeholder="example@email.com" value={values.email} onChange={onChange} className={cls('email')} />
+                          {errors.email && <small className="eg-reg-error">{errors.email}</small>}
+                        </div>
+                        <div className="eg-reg-field">
+                          <label htmlFor="c-phone">Mobile Number<span className="eg-reg-req"> *</span></label>
+                          <input id="c-phone" name="phone" type="tel" maxLength={13} placeholder="10-digit mobile number" value={values.phone} onChange={onChange} className={cls('phone')} />
+                          {errors.phone && <small className="eg-reg-error">{errors.phone}</small>}
+                        </div>
+                        <div className="eg-reg-field">
+                          <label htmlFor="c-subject">Subject<span className="eg-reg-req"> *</span></label>
+                          <select id="c-subject" name="subject" value={values.subject} onChange={onChange} className={cls('subject')}>
+                            <option value="">Select a subject</option>
+                            {SUBJECTS.map((sub) => (
+                              <option key={sub}>{sub}</option>
+                            ))}
+                          </select>
+                          {errors.subject && <small className="eg-reg-error">{errors.subject}</small>}
+                        </div>
+                        <div className="eg-reg-field eg-reg-field--full">
+                          <label htmlFor="c-message">Message<span className="eg-reg-req"> *</span></label>
+                          <textarea id="c-message" name="message" rows="5" placeholder="Write your query here" value={values.message} onChange={onChange} className={cls('message')} />
+                          {errors.message && <small className="eg-reg-error">{errors.message}</small>}
+                        </div>
+                      </div>
+
+                      {status === 'error' && (
+                        <div className="eg-reg-alert" role="alert">
+                          Sorry, we couldn't send your message right now. Please call
+                          us at <a href="tel:+915946232762">05946-232762</a> or{' '}
+                          <a href="tel:+919997182574">+91-9997182574</a>.
+                        </div>
+                      )}
+
+                      <div className="eg-reg-actions">
+                        <button className="ed-btn-square orange" type="submit" disabled={status === 'sending'}>
+                          {status === 'sending' ? 'Sending...' : 'Send Message'}
+                        </button>
+                      </div>
+                    </form>
+                  )}
                 </div>
               </div>
             </div>

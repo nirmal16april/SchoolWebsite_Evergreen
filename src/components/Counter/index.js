@@ -20,7 +20,7 @@ const Counter = ({ start, end, duration, counterSubText }) => {
       {({ isVisible: sensorVisible }) => (
         <div>
           {sensorVisible || isVisible ? (
-            <CountUp start={start} end={end} duration={duration} />
+            <CountUp start={start} end={end} duration={duration} decimals={Number.isInteger(end) ? 0 : 1} />
           ) : (
             start
           )}

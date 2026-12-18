@@ -129,6 +129,12 @@ const MenuItems = (props) => {
             <Link to="/about-facilities">Infrastructure</Link>
           </li>
           <li>
+            <Link to="/sports-facilities">Sports Facilities</Link>
+          </li>
+          <li>
+            <Link to="/beyond-academics">Beyond Academics</Link>
+          </li>
+          <li>
             <Link to="/smc">School Management Committee (SMC)</Link>
           </li>
         </ul>

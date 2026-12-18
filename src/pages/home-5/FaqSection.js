@@ -11,7 +11,7 @@ const FAQ = () => {
       id: 'a',
       btnText: 'When was Ever Green Senior Secondary School established?',
       description:
-        'Ever Green Senior Secondary School was established on 13 July 1996 by Late Sh. L. D. Pathak in Haldwani, Uttarakhand.',
+        'Ever Green Senior Secondary School was established in 1993 by Late Sh. L. D. Pathak in Haldwani, Uttarakhand.',
       faqImage: faqImg,
     },
     {

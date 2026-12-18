@@ -11,6 +11,8 @@ import {
   About,
   AboutAimsObjectives,
   AboutFacilities,
+  AboutSports,
+  AboutBeyondAcademics,
   AboutForms,
   AboutSchoolCurriculum,
   AboutSociety,
@@ -114,6 +116,8 @@ function App() {
           element={<AboutSchoolCurriculum />}
         />
         <Route path="/about-facilities" element={<AboutFacilities />} />
+        <Route path="/sports-facilities" element={<AboutSports />} />
+        <Route path="/beyond-academics" element={<AboutBeyondAcademics />} />
         <Route path="/about-forms" element={<AboutForms />} />
         <Route
           path="/mandatory-public-disclosure"

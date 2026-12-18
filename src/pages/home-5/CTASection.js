@@ -21,7 +21,7 @@ const CTA = () => {
           </div>
           <div className="col-xxl-3 col-xl-4 col-lg-5 col-md-5">
             <div className="it-cta-button text-md-end">
-              <Link className="ed-btn-square orange" to="/contact">
+              <Link className="ed-btn-square orange" to="/student-registration">
                 Enrol your child
                 <i>
                   <RightArrow />

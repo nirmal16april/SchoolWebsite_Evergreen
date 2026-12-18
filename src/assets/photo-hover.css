@@ -1,0 +1,37 @@
+/* Photo hover: the whole photo pops forward slightly with a soft shadow. */
+.about-facility-thumb,
+.it-gallery-grid__item,
+.it-gallery-album__thumb,
+.evergreen-highlight-card__media,
+.toppers-card__photo-wrap,
+.inner-top-img,
+.ed-about-5-thumb-1,
+.ed-about-5-thumb-2,
+.it-about-3-thumb,
+.it-choose-thumb {
+  position: relative;
+  border-radius: 8px;
+  transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+    box-shadow 0.35s ease;
+}
+
+.about-facility-thumb:hover,
+.it-gallery-grid__item:hover,
+.it-gallery-album__thumb:hover,
+.evergreen-highlight-card__media:hover,
+.toppers-card__photo-wrap:hover,
+.inner-top-img:hover,
+.ed-about-5-thumb-1:hover,
+.ed-about-5-thumb-2:hover,
+.it-about-3-thumb:hover,
+.it-choose-thumb:hover {
+  transform: scale(1.05);
+  box-shadow: 0 18px 36px rgba(14, 40, 73, 0.22);
+  z-index: 3;
+}
+
+/* Give carousel photos room to grow without being clipped by the slider edge. */
+.about-facility-carousel .swiper {
+  padding: 16px 14px 24px;
+  margin: -16px -14px -8px;
+}

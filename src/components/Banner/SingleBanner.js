@@ -34,20 +34,34 @@ const SingleBanner = (props) => {
               <div className="ed-slider-title text-white pb-5">
                 {title
                   ? title
-                  : 'Building Geniuses of Tomorrow'}
+                  : 'Nurturing the Leaders of Tomorrow...'}
               </div>
               <div className="ed-slider-3-text">
                 <div>
                   <p className="text-white">
-                    {description
-                      ? description
-                      : 'Welcome to Ever Green Senior Secondary School, Haldwani. A premier English-medium CBSE institution committed to holistic learning, values, and future-ready education.'}
+                    {description ? description : 'A Legacy of 33+ Years'}
                   </p>
                 </div>
               </div>
               <div className="ed-slider-3-button-wrapper">
                 <div className="ed-slider-3-button d-flex align-content-center ">
-                  <Link className="ed-btn-square orange mr-25" to="/about-us">
+                  <Link
+                    className="ed-btn-square orange mr-25"
+                    to="/#it-about"
+                    onClick={(e) => {
+                      const section = document.getElementById('it-about');
+                      if (section) {
+                        e.preventDefault();
+                        const header = document.querySelector('header');
+                        const offset = (header ? header.offsetHeight : 90) + 10;
+                        const top =
+                          section.getBoundingClientRect().top +
+                          window.pageYOffset -
+                          offset;
+                        window.scrollTo({ top, behavior: 'smooth' });
+                      }
+                    }}
+                  >
                     {btnText ? btnText : 'About Ever Green'}
                     <i>
                       <RightArrow />

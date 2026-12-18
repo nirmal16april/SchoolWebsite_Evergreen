@@ -2,7 +2,6 @@ import React from 'react';
 import About from './AboutSection';
 import CTA from './CTASection';
 import FAQ from './FaqSection';
-import Feature from './FeatureSection';
 import Banner from './HomeFiveBanner';
 import Testimonial from './TestimonialSection';
 import Video from './VideoSection';
@@ -15,7 +14,6 @@ const HomeFiveMain = () => {
   return (
     <main>
       <Banner />
-      <Feature />
       <HighlightsSection />
       <About />
       <CTA />

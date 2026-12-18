@@ -148,9 +148,9 @@ const Footer = (props) => {
                   <p>
                     Ever Green Sr. Sec. School
                     <br />
-                    Sri Ganga Vihar Colony, Beri Parao
+                    Sri Ganga Vihar Colony,
                     <br />
-                    Vill-Tularampur, P.O. Motahaldu
+                    Beriparao, Vill-Tularampur, P.O. Motahaldu
                     <br />
                     Teh-Lalkuan, Nainital, Uttarakhand
                   </p>

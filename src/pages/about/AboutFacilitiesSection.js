@@ -57,7 +57,7 @@ const FacilityCarousel = ({ images, title, navIndex }) => {
 const FACILITIES = [
   {
     title: 'School Transport',
-    body: `The School has its own Bus Service, for the students residing in the far away localities. We have Nineteen buses for New Mandi, Teenpani, Old I.T.I., Garaparao, Motinagar, Motahaldu, Beriparao, Halduchaur, Lalkuan & Bindukhatta respectively. We are also providing school bus facility in Gaulapaar, Kunwarpur, Shantipuri, Pantnagar from the session 2024-25.`,
+    body: `The School has its own Bus Service, for the students residing in the far away localities. We have Twenty Two buses for Mandi, Teenpani, Old I.T.I., Garaparao, Motinagar, Motahaldu, Beriparao, Halduchaur, Lalkuan, Bindukhatta, Gaulapaar, Kunwarpur, Shantipuri & Pantnagar respectively. We are also planning to extend our transport to some areas of Haldwani like Pilikothi, Mukhani, Rampur Road, Devalchaur etc. from this session.`,
     images: FACILITY_IMAGE_SETS.schoolTransport,
   },
   {
@@ -121,22 +121,24 @@ Robotics is a school programme for students to stimulate their tender minds to e
   },
 ];
 
-const AboutFacilitiesSection = () => {
+const AboutFacilitiesSection = ({ items = FACILITIES }) => {
   return (
     <section id="about-facilities" className="it-about-3-area fix pt-100 pb-100 grey-bg-4">
       <div className="container">
         <div className="row justify-content-center">
           <div className="col-xl-10 col-lg-11">
-            {FACILITIES.map((f, idx) => (
+            {items.map((f, idx) => (
               <div
                 key={f.title}
-                className={`about-facility-block pb-60 ${idx < FACILITIES.length - 1 ? 'mb-50 border-bottom' : ''}`}
+                className={`about-facility-block pb-60 ${idx < items.length - 1 ? 'mb-50 border-bottom' : ''}`}
               >
                 <h3 className="it-section-title-3 pb-25" style={{ fontSize: '1.5rem' }}>
                   {f.title}
                 </h3>
-                <FacilityCarousel images={f.images} title={f.title} navIndex={idx} />
-                {f.body.split('\n\n').map((para, i) => (
+                {f.images && f.images.length > 0 && (
+                  <FacilityCarousel images={f.images} title={f.title} navIndex={idx} />
+                )}
+                {(f.body || '').split('\n\n').filter(Boolean).map((para, i) => (
                   <p key={i} className={i === 0 ? 'mb-20' : 'mb-15'}>
                     {para.trim()}
                   </p>

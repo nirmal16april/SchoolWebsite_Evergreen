@@ -14,7 +14,7 @@ const SocialMediaSection = () => {
               subTitleClass="it-section-subtitle-2"
               subTitle="Ever Green @ Social Links"
               titleClass="ed-section-title"
-              title="Follow Ever Green Haldwani on Social Media"
+              title="Follow Us on Social Media"
             />
           </div>
         </div>

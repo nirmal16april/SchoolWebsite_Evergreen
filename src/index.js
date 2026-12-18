@@ -8,6 +8,7 @@ import { store } from './store';
 
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './assets/scss/main.scss';
+import './assets/photo-hover.css';
 
 //Import swiper styles
 import 'swiper/scss';

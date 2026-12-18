@@ -46,10 +46,10 @@ const About = () => {
                 Welcome to <span>Ever Green Senior Secondary School</span>
               </h2>
               <p>
-                Ever Green Senior Secondary School was established on 13th July
-                1996 by Mr. L. D. Pathak in Haldwani, Uttarakhand. The school is
+                Ever Green Senior Secondary School was established in 1993 by
+                {' '}<span style={{ whiteSpace: 'nowrap' }}>Late Mr. L.&nbsp;D.&nbsp;Pathak</span> in Haldwani, Uttarakhand. The school is
                 a premier English medium institution affiliated to C.B.S.E., New
-                Delhi and owned by Educational Welfare Society, Tularampur.
+                Delhi and owned by Education Welfare Society, Tularampur.
               </p>
             </div>
             <div className="evergreen-mission-vision">
@@ -81,7 +81,7 @@ const About = () => {
               </div>
             </div>
             <div className="it-about-3-btn-box p-relative">
-              <Link className="ed-btn-theme theme-2" to="/about-us">
+              <Link className="ed-btn-theme theme-2" to="/student-registration">
                 Admission open
                 <i>
                   <RightArrow />

@@ -13,6 +13,8 @@ import AboutSociety from './about-society';
 import AboutAimsObjectives from './about-aims-objectives';
 import AboutSchoolCurriculum from './about-school-curriculum';
 import AboutFacilities from './about-facilities';
+import AboutSports from './about-sports';
+import AboutBeyondAcademics from './about-beyond-academics';
 import AboutForms from './about-forms';
 import MandatoryPublicDisclosure from './mandatory-disclosure';
 import EProspectus from './e-prospectus';
@@ -80,6 +82,8 @@ export {
   AboutAimsObjectives,
   AboutSchoolCurriculum,
   AboutFacilities,
+  AboutSports,
+  AboutBeyondAcademics,
   AboutForms,
   MandatoryPublicDisclosure,
   EProspectus,

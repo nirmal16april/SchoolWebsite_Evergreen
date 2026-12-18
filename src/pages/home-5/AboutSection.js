@@ -1,7 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import SectionTitle from '../../components/SectionTitle';
-import RightArrow from '../../components/SVG';
 
 import shapeImg1 from '../../assets/img/about/ed-shape-2.png';
 import shapeImg2 from '../../assets/img/about/ed-shape-1.png';
@@ -27,9 +25,9 @@ const About = () => {
               />
               <div className="it-about-5-text mb-30">
                 <p>
-                  Ever Green Senior Secondary School, established on 13 July 1996
-                  by Mr. L. D. Pathak, is a premier English-medium institution
-                  affiliated to CBSE, New Delhi, and managed by Educational Welfare
+                  Ever Green Senior Secondary School, established in 1993
+                  by <span style={{ whiteSpace: 'nowrap' }}>Late Mr. L.&nbsp;D.&nbsp;Pathak</span>, is a premier English-medium institution
+                  affiliated to CBSE, New Delhi, and managed by Education Welfare
                   Society, Tularampur. Located at Sri Ganga Vihar Colony, Beri
                   Parao, Nainital (Uttarakhand), the school is known as one of the
                   best CBSE Senior Secondary schools in Halduchaur Haldwani.
@@ -41,7 +39,7 @@ const About = () => {
                     <li>
                       <i className="fa-regular fa-check" aria-hidden="true"></i>
                       <span>
-                        First English-medium school in this remote rural area
+                        First English-medium school in the remote rural area
                       </span>
                     </li>
                     <li>
@@ -61,14 +59,7 @@ const About = () => {
                     <li>
                       <i className="fa-regular fa-check" aria-hidden="true"></i>
                       <span>
-                        <strong>Vision:</strong> nurturing leaders of tomorrow
-                        with integrity and responsibility
-                      </span>
-                    </li>
-                    <li>
-                      <i className="fa-regular fa-check" aria-hidden="true"></i>
-                      <span>
-                        Established in 1996 with a commitment to academic
+                        Established in 1993 with a commitment to academic
                         excellence
                       </span>
                     </li>
@@ -81,17 +72,6 @@ const About = () => {
                     </li>
                   </ul>
                 </div>
-              </div>
-              <div className="it-feature-button">
-                <Link
-                  className="ed-btn-square orange"
-                  to="/about-us"
-                >
-                  Read full history
-                  <i>
-                    <RightArrow />
-                  </i>
-                </Link>
               </div>
             </div>
           </div>
