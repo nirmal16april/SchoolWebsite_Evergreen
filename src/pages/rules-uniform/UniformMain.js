@@ -1,5 +1,16 @@
 import React from 'react';
 import AboutInnerPage from '../about/AboutInnerPage';
+import './Uniform.css';
+import seniorGirlImg from '../../assets/new-images/Home-page/img-1.jpg';
+import juniorImg from '../../assets/new-images/about-page/img_03.jpg';
+import assemblyImg from '../../assets/new-images/banner-header/quickcontact.jpg';
+
+const UNIFORM_PHOTOS = [
+  { src: seniorGirlImg, caption: 'Girls — Class VI and above' },
+  { src: '/facilities/23.jpg', caption: 'Winter uniform' },
+  { src: juniorImg, caption: 'Junior classes' },
+  { src: assemblyImg, caption: 'Morning assembly' },
+];
 
 const UniformMain = () => {
   return (
@@ -16,6 +27,15 @@ const UniformMain = () => {
             Students are expected to wear the prescribed uniform neatly and with
             pride. Details for girls, boys, and P.T. dress are given below.
           </p>
+        </div>
+
+        <div className="uniform-gallery">
+          {UNIFORM_PHOTOS.map((photo) => (
+            <figure key={photo.caption} className="uniform-gallery__item">
+              <img src={photo.src} alt={`Ever Green students — ${photo.caption}`} loading="lazy" />
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          ))}
         </div>
 
         <div className="rules-subsection">

@@ -8,8 +8,7 @@ import {
 } from './EvergreenOffcanvasSchoolInfo';
 import Logo from '../../assets/img/logo/logo.svg';
 import SocialIcons from '../SocialLinks/SocialIcons';
-import phoneSVG from '../../assets/img/footer/1.svg';
-import mailSVG from '../../assets/img/footer/2.svg';
+import './EvergreenHeader.css';
 
 const HeaderFive = (props) => {
   const { headerClass, onePage, parentMenu } = props;
@@ -20,7 +19,7 @@ const HeaderFive = (props) => {
   useEffect(() => {
     const toggleVisibility = () => {
       // Sticky Header is displayed after scrolling for 400 pixels
-      if (window.scrollY > 400) {
+      if (window.scrollY > 180) {
         setIsVisible(true);
       } else {
         setIsVisible(false);
@@ -120,138 +119,98 @@ const HeaderFive = (props) => {
         </div>
       </div>
 
-      <header className={headerClass ? headerClass : 'it-header-height'}>
-        <div className="ed-header-top-5-area ed-header-top-5-bg fix">
-          <div className="container container-2">
-            <div className="row">
-              <div className="col-xl-2 d-none d-xl-block">
-                <SocialIcons className="ed-header-top-5-social" />
-              </div>
-              <div className="col-xl-4 col-lg-4 col-md-4 col-sm-3">
-                <div className="ed-header-top-5-contact text-center text-sm-start">
-                  <ul>
-                    <li className="d-none d-xxl-inline-block">
-                      <i>
-                        <img src={phoneSVG} alt="" />
-                      </i>
-                      <a href="tel:(+91)05946-232762">Office : 05946-232762</a>
-                    </li>
-                    <li>
-                      <i>
-                        <img src={mailSVG} alt="" />
-                      </i>
-                      <a href="mailto:evergreenpublicschool42@yahoo.in">
-                        evergreenpublicschool42@yahoo.in
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <div className="col-xl-6 col-lg-8 col-md-8 d-none d-sm-block col-sm-9">
-                <div className="ed-header-top-5-right text-end">
-                  <ul>
-                    <li className="d-none d-lg-inline-block">
-                      <Link to="/e-prospectus">E-Prospectus</Link>
-                    </li>
-                    <li className="d-none d-md-inline-block">
-                      <Link to="/about-forms">Forms and Documents</Link>
-                    </li>
-                    <li className="d-none d-md-inline-block">
-                      <Link to="/mandatory-public-disclosure">Disclosure</Link>
-                    </li>
-                    <li className="d-none d-lg-inline-block">
-                      <Link to="/faq">FAQ</Link>
-                    </li>
-                    <li>
-                      <Link to="/contact">Contact</Link>
-                    </li>
-                  </ul>
-                </div>
+      <header className={`eg-header ${headerClass || ''}`}>
+        {/* Top strip */}
+        <div className="eg-header__top">
+          <div className="container">
+            <div className="eg-header__top-inner">
+              <p className="eg-header__welcome d-none d-md-block">
+                Welcome to Ever Green Senior Secondary School, Haldwani — A Legacy of 33+ Years
+              </p>
+              <div className="eg-header__top-right">
+                <ul className="eg-header__quick d-none d-lg-flex">
+                  <li><Link to="/e-prospectus">E-Prospectus</Link></li>
+                  <li><Link to="/about-forms">Forms</Link></li>
+                  <li><Link to="/mandatory-public-disclosure">Disclosure</Link></li>
+                  <li><Link to="/faq">FAQ</Link></li>
+                </ul>
+                <SocialIcons className="eg-header__social" />
               </div>
             </div>
           </div>
         </div>
 
-        <div
-          id="header-sticky"
-          className={
-            isVisible
-              ? 'ed-header-5-area ed-header-ptb header-sticky'
-              : 'ed-header-5-area ed-header-ptb'
-          }
-        >
-          <div className="container container-2">
-            <div className="ed-header-5-wrapper p-relative">
-              <div className="row align-items-center">
-                <div className="col-xl-2 col-lg-6 col-md-6 col-6">
-                  <div className="ed-header-5-logo">
-                    <Link to="/">
-                      <img src={Logo} alt="" />
-                    </Link>
+        {/* Logo + info row */}
+        <div className="eg-header__middle">
+          <div className="container">
+            <div className="eg-header__middle-inner">
+              <Link to="/" className="eg-header__logo">
+                <img src={Logo} alt="Ever Green Senior Secondary School" />
+              </Link>
+
+              <div className="eg-header__info d-none d-xl-flex">
+                <div className="eg-header__info-item">
+                  <i className="fa-solid fa-building-columns" aria-hidden="true"></i>
+                  <div>
+                    <strong>Affiliation No. 3530296</strong>
+                    <span>CBSE School Code: 81522</span>
                   </div>
                 </div>
-                <div className="col-xl-9 d-none d-xl-block">
-                  <div className="ed-header-5-main-menu it-main-menu text-end">
-                    <nav className="it-menu-content">
-                      {!onePage ? (
-                        <MenuItems />
-                      ) : (
-                        <MenuItemsOnePage
-                          parentMenu={parentMenu}
-                          onePageStyle="onePage5"
-                        />
-                      )}
-                    </nav>
+                <div className="eg-header__info-item">
+                  <i className="fa-solid fa-phone" aria-hidden="true"></i>
+                  <div>
+                    <strong><a href="tel:+915946232762">05946-232762</a></strong>
+                    <span>Call us to enquire more</span>
                   </div>
                 </div>
-                <div className="col-xl-1 col-lg-6 col-md-6 col-6">
-                  <div className="ed-header-5-right d-flex align-items-center justify-content-end">
-                    <div className="ed-header-5-search d-none d-lg-block">
-                      <button
-                        className="search-open-btn"
-                        onClick={() => setIsPopUpOpen(true)}
-                      >
-                        <svg
-                          width="25"
-                          height="25"
-                          viewBox="0 0 25 25"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            d="M24.7628 23.6399L18.3082 17.2884C19.9984 15.452 21.037 13.0234 21.037 10.3509C21.0362 4.63387 16.3273 0 10.5181 0C4.70891 0 0 4.63387 0 10.3509C0 16.0678 4.70891 20.7017 10.5181 20.7017C13.0281 20.7017 15.3301 19.8335 17.1384 18.3902L23.618 24.7667C23.9338 25.0777 24.4463 25.0777 24.7621 24.7667C25.0785 24.4557 25.0785 23.9509 24.7628 23.6399ZM10.5181 19.1092C5.60289 19.1092 1.61836 15.1879 1.61836 10.3509C1.61836 5.51376 5.60289 1.59254 10.5181 1.59254C15.4333 1.59254 19.4178 5.51376 19.4178 10.3509C19.4178 15.1879 15.4333 19.1092 10.5181 19.1092Z"
-                            fill="#0E2A46"
-                          />
-                        </svg>
-                      </button>
-                    </div>
-                    <div className="ed-header-5-button">
-                      <button
-                        className="it-menu-bar"
-                        onClick={() => setIsOffCanvasOpen(true)}
-                      >
-                        <svg
-                          width="24"
-                          height="20"
-                          viewBox="0 0 24 20"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            fill-rule="evenodd"
-                            clip-rule="evenodd"
-                            d="M10 18.3333C10 17.4128 10.7462 16.6667 11.6667 16.6667H21.6667C22.5872 16.6667 23.3333 17.4128 23.3333 18.3333C23.3333 19.2538 22.5872 20 21.6667 20H11.6667C10.7462 20 10 19.2538 10 18.3333ZM0 1.66667C0 0.746183 0.746183 0 1.66667 0H21.6667C22.5872 0 23.3333 0.746183 23.3333 1.66667C23.3333 2.58713 22.5872 3.33333 21.6667 3.33333H1.66667C0.746183 3.33333 0 2.58713 0 1.66667ZM0 10C0 9.07953 0.746183 8.33333 1.66667 8.33333H21.6667C22.5872 8.33333 23.3333 9.07953 23.3333 10C23.3333 10.9205 22.5872 11.6667 21.6667 11.6667H1.66667C0.746183 11.6667 0 10.9205 0 10Z"
-                            fill="#0E2A46"
-                          />
-                        </svg>
-                      </button>
-                    </div>
+                <div className="eg-header__info-item">
+                  <i className="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  <div>
+                    <strong>Our Location</strong>
+                    <span>Beriparao, Haldwani (Nainital)</span>
                   </div>
                 </div>
+              </div>
+
+              <div className="eg-header__actions">
+                <Link to="/student-registration" className="eg-header__admission d-none d-md-inline-flex">
+                  Admission Open
+                </Link>
+                <button
+                  className="eg-header__icon-btn d-none d-lg-inline-flex"
+                  onClick={() => setIsPopUpOpen(true)}
+                  aria-label="Search"
+                >
+                  <i className="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button
+                  className="eg-header__icon-btn d-xl-none"
+                  onClick={() => setIsOffCanvasOpen(true)}
+                  aria-label="Open menu"
+                >
+                  <i className="fa-solid fa-bars"></i>
+                </button>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Menu bar */}
+        <div
+          id="header-sticky"
+          className={`eg-header__nav d-none d-xl-block${isVisible ? ' is-sticky' : ''}`}
+        >
+          <div className="container">
+            <nav className="it-main-menu it-menu-content eg-header__menu">
+              {!onePage ? (
+                <MenuItems />
+              ) : (
+                <MenuItemsOnePage parentMenu={parentMenu} onePageStyle="onePage5" />
+              )}
+            </nav>
+          </div>
+        </div>
+        {isVisible && <div className="eg-header__nav-spacer d-none d-xl-block" />}
       </header>
 
       <div className="it-offcanvas-area">

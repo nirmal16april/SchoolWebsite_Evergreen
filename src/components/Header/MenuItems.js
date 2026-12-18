@@ -81,7 +81,7 @@ const MenuItems = (props) => {
     <ul>
       <li>
         <Link to="/">
-          <span>Home</span>
+          <span><i className="fa-solid fa-house eg-menu-icon" aria-hidden="true"></i>Home</span>
         </Link>
       </li>
       <li className="has-dropdown">
@@ -90,7 +90,7 @@ const MenuItems = (props) => {
           className={aboutOpen ? 'expanded' : ''}
           onClick={handleClick}
         >
-          <span>About Us</span>
+          <span><i className="fa-solid fa-star eg-menu-icon" aria-hidden="true"></i>About Us</span>
           <button
             className={`${
               aboutOpen
@@ -145,7 +145,7 @@ const MenuItems = (props) => {
           className={messageOpen ? 'expanded' : ''}
           onClick={handleClick}
         >
-          <span>Message</span>
+          <span><i className="fa-solid fa-envelope-open-text eg-menu-icon" aria-hidden="true"></i>Message</span>
           <button
             className={`${
               messageOpen
@@ -189,7 +189,7 @@ const MenuItems = (props) => {
           className={rulesOpen ? 'expanded' : ''}
           onClick={handleClick}
         >
-          <span>Rules</span>
+          <span><i className="fa-solid fa-scale-balanced eg-menu-icon" aria-hidden="true"></i>Rules</span>
           <button
             className={`${
               rulesOpen
@@ -232,7 +232,7 @@ const MenuItems = (props) => {
           className={toppersOpen ? 'expanded' : ''}
           onClick={handleClick}
         >
-          <span>Our Achievers</span>
+          <span><i className="fa-solid fa-trophy eg-menu-icon" aria-hidden="true"></i>Our Achievers</span>
           <button
             className={`${
               toppersOpen
@@ -266,7 +266,7 @@ const MenuItems = (props) => {
           className={course ? 'expanded' : ''}
           onClick={handleClick}
         >
-          <span>Courses</span>
+          <span><i className="fa-solid fa-book eg-menu-icon" aria-hidden="true"></i>Courses</span>
           <button
             className={`${
               course
@@ -298,7 +298,7 @@ const MenuItems = (props) => {
       </li> */}
       <li className="has-dropdown">
         <Link to="#" className={page ? 'expanded' : ''} onClick={handleClick}>
-          <span>Academics</span>
+          <span><i className="fa-solid fa-briefcase eg-menu-icon" aria-hidden="true"></i>Academics</span>
           <button
             className={`${
               page
@@ -350,7 +350,7 @@ const MenuItems = (props) => {
           className={blog ? 'expanded' : ''}
           onClick={handleClick}
         >
-          <span>Blog</span>
+          <span><i className="fa-solid fa-pen-to-square eg-menu-icon" aria-hidden="true"></i>Blog</span>
           <button
             type="button"
             className={`${
