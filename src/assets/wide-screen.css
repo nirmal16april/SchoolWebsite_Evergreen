@@ -1,0 +1,42 @@
+/* Big screens: let the content grow with the window instead of stopping at 1320px. */
+@media (min-width: 1600px) {
+  .container,
+  .container-xxl,
+  .container-1380,
+  .container-2,
+  .container-3 {
+    max-width: min(88vw, 2100px);
+  }
+
+  /* "Registration open" strip: start the text after the 560px photo on the left. */
+  .it-cta-bg {
+    left: 0;
+  }
+
+  .it-cta-title {
+    margin-left: calc(590px - (100vw - min(88vw, 2100px)) / 2);
+  }
+
+  /* Home "About us" photos: share the column evenly, no gap in the middle. */
+  .ed-about-5-right {
+    gap: 30px;
+  }
+
+  .ed-about-5-right .ed-about-5-thumb-1,
+  .ed-about-5-right .ed-about-5-thumb-2 {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .ed-about-5-right .ed-about-5-thumb-1 img,
+  .ed-about-5-right .ed-about-5-thumb-2 img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (min-width: 1600px) and (max-width: 1800px) {
+  .it-cta-title {
+    font-size: 28px;
+  }
+}
