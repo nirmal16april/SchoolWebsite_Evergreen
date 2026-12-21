@@ -362,9 +362,9 @@ input[type='color'] {
   max-width: 120%;
 }
 
-/* Footer logo is intentionally smaller than header logos */
+/* Footer logo fills its column, up to the header logo size */
 .it-footer-logo img {
-  width: 45%;
+  width: 100%;
   height: auto;
-  max-width: 100%;
+  max-width: 270px;
 }

@@ -364,3 +364,70 @@
     max-height: 56px;
   }
 }
+
+/* --- Larger logo (SVG is 180x50 by default, so set the height explicitly) --- */
+.eg-header__logo {
+  flex-shrink: 0;
+}
+
+.eg-header__logo img {
+  height: 76px;
+  max-height: none;
+  width: auto;
+  max-width: none;
+}
+
+.eg-header__info {
+  gap: 22px;
+}
+
+.eg-header__info-item {
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.eg-header__info-item > i {
+  width: 40px;
+  height: 40px;
+  font-size: 17px;
+}
+
+.eg-header__info-item strong {
+  font-size: 14px;
+}
+
+.eg-header__info-item span {
+  font-size: 13px;
+}
+
+/* Not enough room for all three info items on smaller desktops */
+@media (max-width: 1399px) {
+  .eg-header__info-item:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (max-width: 575px) {
+  .eg-header__logo img {
+    height: 60px;
+  }
+}
+
+/* Keep the top strip on one line */
+.eg-header__quick a {
+  white-space: nowrap;
+}
+
+@media (max-width: 1399px) {
+  .eg-header__welcome {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .eg-header__top-right {
+    flex-shrink: 0;
+  }
+}
